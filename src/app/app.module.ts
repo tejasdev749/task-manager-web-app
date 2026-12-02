@@ -1,15 +1,21 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, FormsModule, CommonModule } from '@angular/core';
 
 import { AppComponent } from './app.component';
+import {TaskListComponent} from './components/task-list/task-list.component'
+import {TaskFormComponent} from './components/task-form/task-form.component'
+
 
 @NgModule({
   declarations: [
-    AppComponent
-    
+    AppComponent,
+    TaskFormComponent,
+    TaskListComponent
   ],
   imports: [
-    BrowserModule
+    BrowserModule,
+    FormsModule,
+    CommonModule
   ],
   providers: [],
   bootstrap: [AppComponent]
