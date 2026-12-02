@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { Task } from '../models/task.model';
+import { Task } from './models/task.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TaskService {
 
+  constructor() { }
   private tasksSubject = new BehaviorSubject<Task[]>([
     { id: 1, title: 'Learn Angular', completed: false },
     { id: 2, title: 'Understand RxJS', completed: true },

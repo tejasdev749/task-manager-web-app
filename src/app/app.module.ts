@@ -4,20 +4,19 @@ import { CommonModule } from '@angular/common'
 import { FormsModule } from '@angular/forms'
 
 import { AppComponent } from './app.component';
-import {TaskListComponent} from './components/task-list/task-list.component'
-import {TaskFormComponent} from './components/task-form/task-form.component'
-
+import { CoreModule } from './core/core.module';
+import { SharedModule } from './shared/shared.module';
+import { AppRoutingModule } from './app-routing.module';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    TaskFormComponent,
-    TaskListComponent
+    AppComponent
   ],
   imports: [
     BrowserModule,
-    FormsModule,
-    CommonModule
+    AppRoutingModule,
+    CoreModule,
+    SharedModule
   ],
   providers: [],
   bootstrap: [AppComponent]
