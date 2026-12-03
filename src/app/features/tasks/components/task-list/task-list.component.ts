@@ -1,17 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { TaskService } from '../../../../core/services/task.service';
+
 @Component({
   selector: 'app-task-list',
-  templateUrl: './task-list.component.html',
-  styleUrls: ['./task-list.component.css']
+  templateUrl: './task-list.component.html'
 })
-export class TaskListComponent implements OnInit {
+export class TaskListComponent {
+
   tasks$ = this.taskService.tasks$;
 
   constructor(public taskService: TaskService) {}
 
-  ngOnInit(): void {
-  }
   toggleTask(id: number) {
     this.taskService.toggleTask(id);
   }
