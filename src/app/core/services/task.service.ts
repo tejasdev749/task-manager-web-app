@@ -1,17 +1,17 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { Task } from './models/task.model';
+import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
+import { Task } from "./models/task.model";
+import { map } from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class TaskService {
-
-  constructor() { }
+  constructor() {}
   private tasksSubject = new BehaviorSubject<Task[]>([
-    { id: 1, title: 'Learn Angular', completed: false },
-    { id: 2, title: 'Understand RxJS', completed: true },
-    { id: 3, title: 'Build a POC', completed: false }
+    { id: 1, title: "Learn Angular", completed: false },
+    { id: 2, title: "Understand RxJS", completed: true },
+    { id: 3, title: "Build a POC", completed: false },
   ]);
 
   tasks$ = this.tasksSubject.asObservable();
@@ -24,16 +24,14 @@ export class TaskService {
       {
         id: Date.now(),
         title,
-        completed: false
-      }
+        completed: false,
+      },
     ]);
   }
 
   toggleTask(id: number) {
-    const updatedTasks = this.tasksSubject.value.map(task =>
-      task.id === id
-        ? { ...task, completed: !task.completed }
-        : task
+    const updatedTasks = this.tasksSubject.value.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task
     );
 
     this.tasksSubject.next(updatedTasks);
@@ -41,7 +39,13 @@ export class TaskService {
 
   deleteTask(id: number) {
     this.tasksSubject.next(
-      this.tasksSubject.value.filter(task => task.id !== id)
+      this.tasksSubject.value.filter((task) => task.id !== id)
+    );
+  }
+
+  viewTask(id: number) {
+    return this.tasksSubject.pipe(
+      map((items) => items.find((task) => task.id === id))
     );
   }
 }

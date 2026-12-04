@@ -1,12 +1,23 @@
 <h2>Dashboard</h2>
 
-<div *ngIf="tasks$ | async as tasks">
-
+<!-- <div *ngIf="tasks$ | async as tasks">
   <h3>Total Tasks: {{ tasks.length }}</h3>
 
   <h3>
     Completed:
-    {{ tasks.filter ? '' : '' }}
+    {{ tasks.filter ? "" : "" }}
   </h3>
+</div> -->
 
-</div>
+<p-radioButton
+  name="groupname"
+  value="val1"
+  [(ngModel)]="selectedValue"
+  label="Option 1"
+></p-radioButton>
+<p-radioButton
+  name="groupname"
+  value="val2"
+  [(ngModel)]="selectedValue"
+  label="Option 2"
+></p-radioButton>

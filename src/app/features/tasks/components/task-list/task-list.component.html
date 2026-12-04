@@ -1,20 +1,12 @@
 <h2>My Tasks</h2>
 
 <div *ngFor="let task of tasks$ | async">
-
-  <span [style.text-decoration]="
-    task.completed ? 'line-through' : 'none'">
-
+  <span [style.text-decoration]="task.completed ? 'line-through' : 'none'">
     {{ task.title }}
-
   </span>
 
-  <button (click)="toggleTask(task.id)">
-    Toggle
-  </button>
+  <button (click)="toggleTask(task.id)">Toggle</button>
 
-  <button (click)="deleteTask(task.id)">
-    Delete
-  </button>
-
+  <button (click)="deleteTask(task.id)">Delete</button>
+  <a [routerLink]="[task.id]" routerLinkActive="active">View</a>
 </div>
