@@ -1,0 +1,17 @@
+<form>
+  <div>
+    <label for="name"> Name </label>
+    <input id="name" type="text" [formControl]="name" />
+  </div>
+
+  <div>
+    <label for="address"> Address </label>
+    <input id="address" type="text" [formControl]="address" />
+  </div>
+  <div>
+    <label for="email"> Email </label>
+    <input id="email" type="text" [formControl]="email" />
+  </div>
+
+  <button class="button" (click)="onSubmit($event)">Purchase</button>
+</form>

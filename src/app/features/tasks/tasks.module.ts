@@ -6,10 +6,24 @@ import { TaskListComponent } from "./components/task-list/task-list.component";
 import { TaskFormComponent } from "./components/task-form/task-form.component";
 import { TaskDetailComponent } from "./components/task-detail/task-detail.component";
 import { SharedModule } from "../../shared/shared.module";
-import { FormsModule } from "@angular/forms";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { ProductComponent } from "./components/product/product.component";
+import { CartComponent } from "./components/cart/cart.component";
 
 @NgModule({
-  declarations: [TaskListComponent, TaskFormComponent, TaskDetailComponent],
-  imports: [CommonModule, FormsModule, TasksRoutingModule, SharedModule],
+  declarations: [
+    TaskListComponent,
+    TaskFormComponent,
+    TaskDetailComponent,
+    ProductComponent,
+    CartComponent,
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TasksRoutingModule,
+    SharedModule,
+    ReactiveFormsModule,
+  ],
 })
 export class TasksModule {}
