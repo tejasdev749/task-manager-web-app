@@ -9,6 +9,7 @@ import { SharedModule } from "../../shared/shared.module";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { ProductComponent } from "./components/product/product.component";
 import { CartComponent } from "./components/cart/cart.component";
+import { HeroDetailComponent } from './components/hero-detail/hero-detail.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { CartComponent } from "./components/cart/cart.component";
     TaskDetailComponent,
     ProductComponent,
     CartComponent,
+    HeroDetailComponent,
   ],
   imports: [
     CommonModule,

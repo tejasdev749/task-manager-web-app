@@ -7,9 +7,11 @@ import { TaskService } from "../../../../core/services/task.service";
 })
 export class TaskListComponent implements OnInit {
   tasks$ = this.taskService.tasks$;
-
+  isUnchanged = true;
+  imgUrl = "https://picsum.photos/200/300";
+  isSpecial = true;
   constructor(public taskService: TaskService) {}
-
+  isDelete = false;
   ngOnInit(): void {}
   toggleTask(id: number) {
     this.taskService.toggleTask(id);
@@ -17,5 +19,10 @@ export class TaskListComponent implements OnInit {
 
   deleteTask(id: number) {
     this.taskService.deleteTask(id);
+  }
+
+  deleteHero() {
+    this.isDelete = !this.isDelete;
+    console.log(this.isDelete);
   }
 }

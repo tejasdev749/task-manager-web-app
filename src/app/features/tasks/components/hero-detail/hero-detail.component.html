@@ -1,0 +1,6 @@
+<img
+  [src]="heroImageUrl"
+  [title]="isHeroDelete ? 'hero image' : 'no image'"
+  (click)="onImageClick()"
+/>
+<input type="text" [(ngModel)]="name" />
