@@ -1,5 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { TaskService } from "../../../../core/services/task.service";
+import { UserService, User } from "../../../../core/services/user.service";
+
 @Component({
   selector: "app-task-list",
   templateUrl: "./task-list.component.html",
@@ -10,9 +12,26 @@ export class TaskListComponent implements OnInit {
   isUnchanged = true;
   imgUrl = "https://picsum.photos/200/300";
   isSpecial = true;
-  constructor(public taskService: TaskService) {}
   isDelete = false;
-  ngOnInit(): void {}
+  users: User[] = [];
+  errorMessage;
+  constructor(
+    private taskService: TaskService,
+    private userService: UserService
+  ) {}
+
+  ngOnInit() {
+    console.log("Dashboard");
+    this.userService.getUsers().subscribe({
+      next: (data) => {
+        this.users = data;
+        console.log(this.users);
+      },
+      error: (err) => {
+        this.errorMessage = "Failed to load user";
+      },
+    });
+  }
   toggleTask(id: number) {
     this.taskService.toggleTask(id);
   }
