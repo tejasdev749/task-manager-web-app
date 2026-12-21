@@ -1,11 +1,22 @@
 import { Component, OnInit } from "@angular/core";
 import { TaskService } from "../../../../core/services/task.service";
 import { UserService, User } from "../../../../core/services/user.service";
+import { HomeComponent } from "../../../home/home.component";
+import { HeroDetailComponent } from "../hero-detail/hero-detail.component";
+import { RouterModule } from "@angular/router";
+import { CommonModule } from "@angular/common";
 
 @Component({
   selector: "app-task-list",
+  standalone: true,
   templateUrl: "./task-list.component.html",
   styleUrls: ["./task-list.component.css"],
+  imports: [
+  HomeComponent,
+  HeroDetailComponent,
+  RouterModule,
+  CommonModule,
+  ],
 })
 export class TaskListComponent implements OnInit {
   tasks$ = this.taskService.tasks$;
