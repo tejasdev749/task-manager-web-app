@@ -20,4 +20,7 @@
     ></app-hero-detail>
   </div>
 </div>
-<app-home></app-home>
+<app-home
+  *ngFor="let homeDetails of homes"
+  [homeDetails]="homeDetails"
+></app-home>

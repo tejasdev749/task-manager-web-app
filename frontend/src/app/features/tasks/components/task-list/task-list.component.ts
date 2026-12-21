@@ -1,35 +1,36 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { TaskService } from "../../../../core/services/task.service";
 import { UserService, User } from "../../../../core/services/user.service";
 import { HomeComponent } from "../../../home/home.component";
 import { HeroDetailComponent } from "../hero-detail/hero-detail.component";
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
+import { Homes } from "../../../../core/services/models/homes";
+import { HousingService } from "../../../../service/housing.service";
 
 @Component({
   selector: "app-task-list",
   standalone: true,
   templateUrl: "./task-list.component.html",
   styleUrls: ["./task-list.component.css"],
-  imports: [
-  HomeComponent,
-  HeroDetailComponent,
-  RouterModule,
-  CommonModule,
-  ],
+  imports: [HomeComponent, HeroDetailComponent, RouterModule, CommonModule],
 })
 export class TaskListComponent implements OnInit {
-  tasks$ = this.taskService.tasks$;
   isUnchanged = true;
   imgUrl = "https://picsum.photos/200/300";
   isSpecial = true;
   isDelete = false;
   users: User[] = [];
   errorMessage;
-  constructor(
-    private taskService: TaskService,
-    private userService: UserService
-  ) {}
+  homes: Homes[] = [];
+  taskService = inject(TaskService);
+  userService = inject(UserService);
+  homeService = inject(HousingService);
+  tasks$;
+  constructor() {
+    this.homes = this.homeService.homes;
+    this.tasks$ = this.taskService.tasks$;
+  }
 
   ngOnInit() {
     console.log("Dashboard");
