@@ -1,12 +1,16 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { SharedModule } from "./shared/shared.module";
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css'],
+  standalone: true,
+  selector: "app-root",
+  templateUrl: "./app.component.html",
+  styleUrls: ["./app.component.css"],
+  imports: [RouterModule, SharedModule],
 })
 export class AppComponent {
-  title = 'component-overview';
+  title = "component-overview";
   isSpecial = true;
   currentClasses: Record<string, boolean> = {};
 

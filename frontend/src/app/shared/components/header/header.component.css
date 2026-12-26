@@ -1,0 +1,17 @@
+.navbar {
+  background-color: rgb(0, 255, 238);
+  padding: 10px 16px;
+}
+
+.navbar > ul > li {
+  display: inline-block;
+  padding: 8px 16px;
+}
+
+.navbar > ul > li:hover {
+  background-color: rgb(241, 194, 154);
+}
+
+.navbar > ul > li > a {
+  font-size: 16px;
+}

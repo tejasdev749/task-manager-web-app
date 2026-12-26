@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
-import { Task } from "./models/task.model";
+import { Task } from "./models/task";
 import { map } from "rxjs/operators";
 
 @Injectable({

@@ -1,14 +1,40 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { AppComponent } from "./app/app.component";
+import { bootstrapApplication } from "@angular/platform-browser";
+import { Routes, provideRouter } from "@angular/router";
+import { TaskListComponent } from "./app/features/tasks/components/task-list/task-list.component";
+import { DashboardComponent } from "./app/features/dashboard/dashboard/dashboard.component";
+import { CartComponent } from "./app/features/tasks/components/cart/cart.component";
+import { ProductComponent } from "./app/features/tasks/components/product/product.component";
+import { TaskDetailComponent } from "./app/features/tasks/components/task-detail/task-detail.component";
+import { provideHttpClient } from "@angular/common/http";
 
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
+const routeConfig: Routes = [
+  {
+    path: "dashboard",
+    component: DashboardComponent,
+    title: "Dashboard page",
+  },
+  {
+    path: "tasks",
+    component: TaskListComponent,
+    title: "Tasklist page",
+    children: [
+      {
+        path: "cart",
+        component: CartComponent,
+      },
+      {
+        path: "product",
+        component: ProductComponent,
+      },
+      {
+        path: ":id",
+        component: TaskDetailComponent,
+      },
+    ],
+  },
+];
 
-if (environment.production) {
-  enableProdMode();
-}
-
-platformBrowserDynamic().bootstrapModule(AppModule)
-  .catch(err => console.error(err));
-
-
+bootstrapApplication(AppComponent, {
+  providers: [provideRouter(routeConfig), provideHttpClient()],
+}).catch((err) => console.error(err));

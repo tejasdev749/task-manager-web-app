@@ -1,27 +1,41 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { TaskService } from "../../../../core/services/task.service";
 import { UserService, User } from "../../../../core/services/user.service";
+import { HomeComponent } from "../../../home/home.component";
+import { HeroDetailComponent } from "../hero-detail/hero-detail.component";
+import { RouterModule, RouterLink } from "@angular/router";
+import { CommonModule } from "@angular/common";
+import { Homes } from "../../../../core/services/models/homes";
+import { HousingService } from "../../../../service/housing.service";
 
 @Component({
   selector: "app-task-list",
+  standalone: true,
   templateUrl: "./task-list.component.html",
   styleUrls: ["./task-list.component.css"],
+  imports: [
+    HomeComponent,
+    HeroDetailComponent,
+    RouterModule,
+    RouterLink,
+    CommonModule,
+  ],
 })
-export class TaskListComponent implements OnInit {
-  tasks$ = this.taskService.tasks$;
+export class TaskListComponent {
   isUnchanged = true;
   imgUrl = "https://picsum.photos/200/300";
   isSpecial = true;
   isDelete = false;
   users: User[] = [];
   errorMessage;
-  constructor(
-    private taskService: TaskService,
-    private userService: UserService
-  ) {}
-
-  ngOnInit() {
-    console.log("Dashboard");
+  homes: Homes[] = [];
+  taskService = inject(TaskService);
+  userService = inject(UserService);
+  homeService = inject(HousingService);
+  tasks$;
+  constructor() {
+    this.homes = this.homeService.homes;
+    this.tasks$ = this.taskService.tasks$;
     this.userService.getUsers().subscribe({
       next: (data) => {
         this.users = data;
@@ -32,6 +46,7 @@ export class TaskListComponent implements OnInit {
       },
     });
   }
+
   toggleTask(id: number) {
     this.taskService.toggleTask(id);
   }
