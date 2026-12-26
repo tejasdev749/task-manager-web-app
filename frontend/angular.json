@@ -121,8 +121,5 @@
       }
     }
   },
-  "defaultProject": "base-angular-app",
-  "cli": {
-    "analytics": false
-  }
+  "defaultProject": "base-angular-app"
 }
