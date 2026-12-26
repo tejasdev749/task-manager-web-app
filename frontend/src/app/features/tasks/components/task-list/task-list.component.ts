@@ -7,6 +7,7 @@ import { RouterModule, RouterLink } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { Homes } from "../../../../core/services/models/homes";
 import { HousingService } from "../../../../service/housing.service";
+import { TaskFormComponent } from "../task-form/task-form.component";
 
 @Component({
   selector: "app-task-list",
@@ -19,6 +20,7 @@ import { HousingService } from "../../../../service/housing.service";
     RouterModule,
     RouterLink,
     CommonModule,
+    TaskFormComponent,
   ],
 })
 export class TaskListComponent {
@@ -33,6 +35,8 @@ export class TaskListComponent {
   userService = inject(UserService);
   homeService = inject(HousingService);
   tasks$;
+  shouldShowTasks = true;
+  shouldAddTask = false;
   constructor() {
     this.homes = this.homeService.homes;
     this.tasks$ = this.taskService.tasks$;
@@ -58,5 +62,10 @@ export class TaskListComponent {
   deleteHero() {
     this.isDelete = !this.isDelete;
     console.log(this.isDelete);
+  }
+
+  onAddTask() {
+    this.shouldShowTasks = false;
+    this.shouldAddTask = true;
   }
 }

@@ -2,34 +2,45 @@
   <ul>
     <li><a routerLink="/tasks/product">Product</a></li>
     <li><a routerLink="/tasks/cart">Cart</a></li>
-    <li><a routerLink="/tasks/homes">Cart</a></li>
   </ul>
 </nav>
 
-<h2>My Tasks</h2>
-
-<div *ngFor="let task of tasks$ | async">
-  <span [style.text-decoration]="task.completed ? 'line-through' : 'none'">
-    {{ task.title }}
-  </span>
-
-  <button [ngClass]="{ special: isSpecial }" (click)="toggleTask(task.id)">
-    Toggle
-  </button>
-
-  <button (click)="deleteTask(task.id)">Delete</button>
-  <a [routerLink]="[task.id]" routerLinkActive="active">View</a>
-  <button [disabled]="isUnchanged">Save</button>
-  <div>
-    <app-hero-detail
-      [heroImageUrl]="imgUrl"
-      (deleteImage)="deleteHero()"
-      [isHeroDelete]="isDelete"
-    ></app-hero-detail>
+<div [class]="'task-bar'">
+  <h2>Tasks Homepage</h2>
+  <div [style]="'display: inline-block'">
+    <button [class]="'add-btn'" (click)="onAddTask()">Add Task</button>
+    <button [class]="'view-btn'" (click)="shouldShowTasks = !shouldShowTasks">
+      {{ !shouldShowTasks ? "View Task" : "Hide Task" }}
+    </button>
   </div>
 </div>
-<app-home
-  *ngFor="let homeDetails of homes"
-  [homeDetails]="homeDetails"
-></app-home>
+<div *ngIf="shouldShowTasks">
+  <div *ngFor="let task of tasks$ | async">
+    <span [style.text-decoration]="task.completed ? 'line-through' : 'none'">
+      {{ task.title }}
+    </span>
+
+    <button [ngClass]="{ special: isSpecial }" (click)="toggleTask(task.id)">
+      Toggle
+    </button>
+
+    <button (click)="deleteTask(task.id)">Delete</button>
+    <a [routerLink]="['task-details', task.id]" routerLinkActive="active"
+      >View</a
+    >
+    <button [disabled]="isUnchanged">Save</button>
+    <div>
+      <app-hero-detail
+        [heroImageUrl]="imgUrl"
+        (deleteImage)="deleteHero()"
+        [isHeroDelete]="isDelete"
+      ></app-hero-detail>
+    </div>
+  </div>
+  <app-home
+    *ngFor="let homeDetails of homes"
+    [homeDetails]="homeDetails"
+  ></app-home>
+</div>
+<app-task-form *ngIf="shouldAddTask"></app-task-form>
 <router-outlet></router-outlet>

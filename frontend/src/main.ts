@@ -28,7 +28,7 @@ const routeConfig: Routes = [
         component: ProductComponent,
       },
       {
-        path: ":id",
+        path: "task-details:id",
         component: TaskDetailComponent,
       },
     ],
