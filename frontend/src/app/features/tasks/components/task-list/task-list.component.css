@@ -1,3 +1,13 @@
 .special {
   background-color: red;
 }
+
+.task-bar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.add-btn,
+.view-btn {
+  background-color: rgb(234, 131, 96);
+}

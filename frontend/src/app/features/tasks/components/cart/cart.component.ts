@@ -1,11 +1,14 @@
 import { Component, OnInit } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { Subscription, Observable, of, from } from "rxjs";
+import { ReactiveFormsModule } from "@angular/forms";
 
 @Component({
+  standalone: true,
   selector: "app-cart",
   templateUrl: "./cart.component.html",
   styleUrls: ["./cart.component.css"],
+  imports: [ReactiveFormsModule],
 })
 export class CartComponent implements OnInit {
   name = new FormControl("");
