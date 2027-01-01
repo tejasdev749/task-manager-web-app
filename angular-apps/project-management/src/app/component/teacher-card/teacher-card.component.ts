@@ -8,7 +8,6 @@ import { FakeHttpService,randTeacher } from '../../data-access/fake-http.service
 import { TeacherStore, } from '../../data-access/teacher.store';
 import { CardType } from '../../model/card.model';
 import { CardComponent } from '../../ui/card/card.component';
-import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   standalone: true,
@@ -18,9 +17,9 @@ import { NgOptimizedImage } from '@angular/common';
       [list]="teachers()"
       [type]="cardType"
       customClass="bg-light-red">
-      <img card-image ngSrc="assets/img/teacher.png" width="200" height="200" alt="" />
+      <img class="card-image" ngSrc="assets/img/teacher.png" width="200" height="200" alt="" />
       <button
-      add-item
+      class="add-item"
         class="rounded-sm border border-blue-500 bg-blue-300 p-2"
         (click)="addNewItem()">
         Add
@@ -35,7 +34,7 @@ import { NgOptimizedImage } from '@angular/common';
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CardComponent,NgOptimizedImage],
+  imports: [CardComponent],
 })
 export class TeacherCardComponent implements OnInit {
   private http = inject(FakeHttpService);
